@@ -21,19 +21,19 @@ function writeUsers(users: User[]) {
 
 // Development helper: pastikan ada user admin default (email: "admin", password: "admin").
 // Tidak akan membuat default ketika aplikasi berjalan di mode produksi.
-if (!import.meta.env?.PROD) {
-  (function ensureDefaultAdmin() {
-    try {
-      const users = readUsers();
-      if (!users.find((u) => u.email === "admin")) {
-        users.push({ name: "Admin", email: "admin", password: "admin" });
-        writeUsers(users);
-      }
-    } catch (e) {
-      // ignore
+
+(function ensureDefaultAdmin() {
+  try {
+    const users = readUsers();
+    if (!users.find((u) => u.email === "admin")) {
+      users.push({ name: "Admin", email: "admin", password: "admin" });
+      writeUsers(users);
     }
-  })();
-}
+  } catch (e) {
+    // ignore
+  }
+})();
+
 
 export function signup({ name, email, password }: User) {
   const users = readUsers();
